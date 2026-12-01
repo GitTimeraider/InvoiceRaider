@@ -18,6 +18,10 @@ on:
       - "**/*.md"
   release:
     types: [released]
+  # Weekly rebuild of `main`/`latest` so Debian security fixes land even when
+  # no code changed (runs before the Monday image scan).
+  schedule:
+    - cron: "41 3 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -85,6 +89,11 @@ jobs:
           platforms: ${{ matrix.platform }}
           labels: ${{ steps.metadata.outputs.labels }}
           outputs: type=image,name=${{ steps.prep.outputs.image }},push-by-digest=true,name-canonical=true,push=${{ env.PUBLISH }}
+          # Always pull the newest base image and never reuse the cached
+          # runtime stage, so `apt-get upgrade` really fetches current
+          # security fixes (the frontend build stage is still cached).
+          pull: true
+          no-cache-filters: runtime
           cache-from: type=gha,scope=${{ steps.prep.outputs.pair }}
           cache-to: type=gha,mode=max,scope=${{ steps.prep.outputs.pair }}
 
