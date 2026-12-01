@@ -23,11 +23,16 @@ RUN bun run build
 
 
 # ---------- Base runtime (Debian + deps + Deno + Bun) ----------
-FROM debian:13-slim
+FROM debian:13-slim AS runtime
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# `apt-get upgrade` pulls Debian security fixes for packages that ship in the
+# base image (libzstd1, passwd, login.defs, ...). Docker Hub only republishes
+# debian:13-slim every few weeks, and Dependabot cannot bump OS packages, so
+# without it the image keeps known-vulnerable packages until that rebuild.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+  && apt-get install -y --no-install-recommends \
     ca-certificates curl fontconfig python3 weasyprint \
     fonts-dejavu fonts-liberation fonts-noto \
     libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b libharfbuzz-subset0 \
