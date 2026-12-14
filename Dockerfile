@@ -2,7 +2,7 @@
 # Kept as their own `FROM` stages (instead of an inline `COPY --from=image:tag`)
 # so Dependabot's docker ecosystem can see and bump them. These use the target
 # platform, so each architecture's image gets a matching binary.
-FROM denoland/deno:bin-2.9.8 AS deno-bin
+FROM denoland/deno:bin-2.9.9 AS deno-bin
 FROM oven/bun:1 AS bun-bin
 
 
