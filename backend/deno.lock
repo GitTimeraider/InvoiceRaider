@@ -1,7 +1,7 @@
 {
   "version": "5",
   "specifiers": {
-    "npm:nodemailer@^10.6.6": "10.6.7",
+    "npm:nodemailer@^10.6.7": "10.6.7",
     "npm:otpauth@^9.6.0": "9.6.0",
     "npm:pdf-lib@^1.17.1": "1.17.1"
   },
@@ -346,7 +346,7 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:nodemailer@^10.6.6",
+      "npm:nodemailer@^10.6.7",
       "npm:otpauth@^9.6.0",
       "npm:pdf-lib@^1.17.1"
     ]
